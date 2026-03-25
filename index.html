@@ -3,97 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini App</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #eaf3ff, #cfe4ff);
-      color: #0f172a;
-    }
-    .wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      box-sizing: border-box;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.12);
-      padding: 24px;
-      text-align: center;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 28px;
-    }
-    p {
-      margin: 0 0 18px;
-      color: #334155;
-      line-height: 1.5;
-    }
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 16px;
-      cursor: pointer;
-      background: #229ED9;
-      color: #fff;
-      width: 100%;
-    }
-    .info {
-      margin-top: 16px;
-      font-size: 14px;
-      color: #475569;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: left;
-    }
-  </style>
+  <title>WendarocCodeApp</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Привет</h1>
-      <p>Это простой Telegram Mini App. Его можно доработать под каталог, форму заявки, личный кабинет или другой сценарий.</p>
-      <button class="btn" id="mainBtn">Отправить данные в Telegram</button>
-      <div class="info" id="userInfo">Загрузка данных пользователя...</div>
-    </div>
+  <div class="app">
+    <header class="card topbar">
+      <div>
+        <div class="label">Сайт</div>
+        <h1>WendarocCodeApp</h1>
+      </div>
+      <div class="balance-box">
+        <span class="label">Баланс</span>
+        <strong id="balance">0</strong>
+      </div>
+    </header>
+
+    <main class="card main-card">
+      <p class="subtitle">Нажимай на звезду — баланс будет постепенно увеличиваться.</p>
+
+      <button id="starButton" class="star-button" aria-label="Добавить баланс">
+        <span class="star">⭐</span>
+      </button>
+
+      <p class="hint">Каждый клик добавляет +1 к балансу</p>
+    </main>
   </div>
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-    tg.ready();
-
-    const user = tg.initDataUnsafe?.user;
-    const userInfo = document.getElementById('userInfo');
-
-    if (user) {
-      userInfo.innerHTML = `
-        <b>ID:</b> ${user.id}<br>
-        <b>Имя:</b> ${user.first_name || ''}<br>
-        <b>Username:</b> ${user.username || 'не указан'}
-      `;
-    } else {
-      userInfo.textContent = 'Пользовательские данные недоступны вне Telegram.';
-    }
-
-    document.getElementById('mainBtn').addEventListener('click', () => {
-      tg.sendData(JSON.stringify({
-        action: 'hello_from_mini_app',
-        time: new Date().toISOString()
-      }));
-      tg.showAlert('Данные отправлены в бот.');
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
